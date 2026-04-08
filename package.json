@@ -1,0 +1,12 @@
+{
+  "name": "jarvis-command-core",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local JARVIS desktop bridge with a Stark-inspired control interface.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "three": "^0.183.2"
+  }
+}

@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>J.A.R.V.I.S Mark 50 Command Continuum</title>
+    <meta
+      name="description"
+      content="A fully local J.A.R.V.I.S-inspired cinematic website with Mark 50 sentinel visuals, a revolving suit vault, Spline-inspired reference installations, and a fully functional command core."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Orbitron:wght@400;500;700;800&family=Rajdhani:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./node_modules/three/build/three.module.js"
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <canvas id="starfield" aria-hidden="true"></canvas>
+
+    <div class="boot-overlay" id="bootOverlay" aria-hidden="true">
+      <div class="boot-panel">
+        <p class="boot-kicker">[ MARK 50 CONTINUUM BOOT ]</p>
+        <div class="boot-bar">
+          <span class="boot-fill"></span>
+        </div>
+        <div class="boot-readout">
+          <p>Sentinel chassis reconstructed locally</p>
+          <p>Vault protocols synchronized</p>
+          <p>Reference lattice translated from Spline to Three.js</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="scanlines" aria-hidden="true"></div>
+    <div class="chromatic-vignette" aria-hidden="true"></div>
+
+    <div class="site-shell">
+      <header class="topbar">
+        <div class="brand-block">
+          <p class="eyebrow">Stark Systems Reconstruction Bay</p>
+          <h1>J.A.R.V.I.S Mark 50 Continuum</h1>
+        </div>
+
+        <nav class="section-nav" aria-label="Primary">
+          <a href="#heroSection">Hero</a>
+          <a href="#referenceCorridor">References</a>
+          <a href="#vaultSection">Vault</a>
+          <a href="#armLabSection">Arm Lab</a>
+          <a href="#commandCoreSection">Command Core</a>
+        </nav>
+
+        <div class="status-strip" id="statusStrip">
+          <div class="status-pill">
+            <span class="label">Mode</span>
+            <strong id="modeLabel">Advisory</strong>
+          </div>
+          <div class="status-pill">
+            <span class="label">Bridge</span>
+            <strong id="bridgeLabel">Offline</strong>
+          </div>
+          <div class="status-pill">
+            <span class="label">Reactor</span>
+            <strong id="reactorLabel">100%</strong>
+          </div>
+          <div class="status-pill">
+            <span class="label">Voice</span>
+            <strong id="voiceLabel">Standby</strong>
+          </div>
+          <div class="status-pill">
+            <span class="label">Threat</span>
+            <strong id="threatLabel">Low</strong>
+          </div>
+        </div>
+      </header>
+
+      <main class="immersive-page">
+        <section
+          id="heroSection"
+          class="section-frame hero-section"
+          data-scene="hero"
+        >
+          <div class="section-grid hero-grid">
+            <div class="story-panel hero-copy">
+              <p class="eyebrow">Local Sentinel Reconstruction</p>
+              <h2>The Mark 50 arrives as a fully local cinematic system.</h2>
+              <p class="section-lede">
+                Every major Spline reference has been translated into local
+                Three.js staging. No embeds. No remote model runtime. Just a
+                high-tier J.A.R.V.I.S experience rebuilt from scratch around a
+                Mark 50 identity.
+              </p>
+
+              <div class="hero-actions">
+                <a class="core-button" href="#commandCoreSection">Enter Command Core</a>
+                <a class="ghost-button" href="#vaultSection">Open Suit Vault</a>
+              </div>
+
+              <div class="hero-stats">
+                <article class="mini-stat">
+                  <span class="label">Primary Ref</span>
+                  <strong>Local Mark 50 Sentinel</strong>
+                </article>
+                <article class="mini-stat">
+                  <span class="label">Build Mode</span>
+                  <strong>No Spline Embed</strong>
+                </article>
+                <article class="mini-stat">
+                  <span class="label">Visual Scope</span>
+                  <strong>Hero, Vault, Pods, Arm Lab</strong>
+                </article>
+              </div>
+            </div>
+
+            <div class="section-stage hero-stage">
+              <article class="scene-frame scene-frame-hero">
+                <div class="scene-header">
+                  <div>
+                    <p class="eyebrow">Primary Reconstruction</p>
+                    <h3 id="reactorStatusText">Mark 50 sentinel online</h3>
+                  </div>
+                  <button
+                    id="pulseSceneButton"
+                    type="button"
+                    class="ghost-button"
+                  >
+                    Nanotech Pulse
+                  </button>
+                </div>
+                <canvas
+                  id="mark50Canvas"
+                  class="scene-canvas scene-canvas-hero"
+                  aria-label="Mark 50 sentinel scene"
+                ></canvas>
+                <p id="reactorNarrative" class="scene-caption">
+                  Primary hero reconstruction influenced by the supplied Mark 50
+                  reference and rebuilt locally with chamber framing, orbital
+                  detail, and nanotech appendages.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="referenceCorridor"
+          class="section-frame corridor-section"
+          data-scene="corridor"
+        >
+          <div class="parallax-layer layer-back"></div>
+          <div class="parallax-layer layer-mid"></div>
+          <div class="parallax-layer layer-front"></div>
+
+          <div class="section-grid corridor-grid">
+            <div class="story-panel corridor-copy">
+              <p class="eyebrow">Reference Corridor</p>
+              <h2>Every reference is translated into a local chamber language.</h2>
+              <p class="section-lede">
+                The secondary Spline pieces show up here as rails, pods,
+                holographic modules, display spines, and ambient robotic
+                structures. They read like one coherent Stark bay instead of a
+                collage.
+              </p>
+
+              <div class="reference-list">
+                <article class="reference-chip">
+                  <span class="label">Mapped</span>
+                  <strong>NEXBOT / chamber bay</strong>
+                </article>
+                <article class="reference-chip">
+                  <span class="label">Mapped</span>
+                  <strong>CyberMannequin / display posture</strong>
+                </article>
+                <article class="reference-chip">
+                  <span class="label">Mapped</span>
+                  <strong>Voice Animation / HUD pulse system</strong>
+                </article>
+                <article class="reference-chip">
+                  <span class="label">Mapped</span>
+                  <strong>Gridcorp / corridor depth rails</strong>
+                </article>
+              </div>
+            </div>
+
+            <div class="section-stage corridor-stage">
+              <article class="scene-frame">
+                <div class="scene-header">
+                  <div>
+                    <p class="eyebrow">Spline To Local</p>
+                    <h3>Reference corridor translation</h3>
+                  </div>
+                </div>
+                <canvas
+                  id="corridorCanvas"
+                  class="scene-canvas scene-canvas-wide"
+                  aria-label="Reference corridor scene"
+                ></canvas>
+                <p class="scene-caption">
+                  Floating pods, chamber rails, holographic motifs, and
+                  transition modules inspired by the provided references and
+                  rendered fully locally.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="vaultSection"
+          class="section-frame vault-section"
+          data-scene="vault"
+        >
+          <div class="section-grid vault-grid">
+            <div class="section-stage vault-stage">
+              <article class="scene-frame scene-frame-vault">
+                <div class="scene-header">
+                  <div>
+                    <p class="eyebrow">Suit Vault</p>
+                    <h3>Revolving Iron Man display</h3>
+                  </div>
+                </div>
+                <canvas
+                  id="suitCanvas"
+                  class="scene-canvas scene-canvas-vault"
+                  aria-label="Revolving Iron Man suit"
+                ></canvas>
+                <p class="scene-caption">
+                  A museum-grade local turntable for the Mark 50 silhouette with
+                  halo rings, vault lighting, and restrained showroom movement.
+                </p>
+              </article>
+            </div>
+
+            <div class="story-panel vault-copy">
+              <p class="eyebrow">Museum Lighting</p>
+              <h2>A calmer showroom moment before the systems come back online.</h2>
+              <p class="section-lede">
+                The vault section isolates the silhouette, armor breakup, and
+                reactor glow so the suit gets one pure hero moment without
+                dashboard noise.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="robotGallerySection"
+          class="section-frame gallery-section"
+        >
+          <div class="section-copy section-copy-centered">
+            <p class="eyebrow">Reference Installations</p>
+            <h2>Secondary Spline ideas reappear as curated local exhibits.</h2>
+            <p class="section-lede">
+              The remaining references become pods, display modules, orbiting
+              archives, and mechanical guardians rather than competing hero
+              scenes.
+            </p>
+          </div>
+
+          <div class="gallery-grid">
+            <article class="gallery-card" data-scene="gallery-a">
+              <div class="gallery-meta">
+                <p class="eyebrow">Guard Pod</p>
+                <h3>Heavy robotic sentinel</h3>
+                <span>713c1165 + a38eafa0</span>
+              </div>
+              <canvas
+                id="galleryCanvasA"
+                class="scene-canvas scene-canvas-gallery"
+                aria-label="Guard pod scene"
+              ></canvas>
+            </article>
+
+            <article class="gallery-card" data-scene="gallery-b">
+              <div class="gallery-meta">
+                <p class="eyebrow">Signal Bloom</p>
+                <h3>Hologram pulse cluster</h3>
+                <span>2ce6351a + 1e823a9b</span>
+              </div>
+              <canvas
+                id="galleryCanvasB"
+                class="scene-canvas scene-canvas-gallery"
+                aria-label="Signal bloom scene"
+              ></canvas>
+            </article>
+
+            <article class="gallery-card" data-scene="gallery-c">
+              <div class="gallery-meta">
+                <p class="eyebrow">Display Spine</p>
+                <h3>Transition module</h3>
+                <span>7b6895dc + 4a505c53</span>
+              </div>
+              <canvas
+                id="galleryCanvasC"
+                class="scene-canvas scene-canvas-gallery"
+                aria-label="Display spine scene"
+              ></canvas>
+            </article>
+
+            <article class="gallery-card" data-scene="gallery-d">
+              <div class="gallery-meta">
+                <p class="eyebrow">Archive Orb</p>
+                <h3>Orbital installation</h3>
+                <span>59017495 + 60377db6 + 8e5fa7aa</span>
+              </div>
+              <canvas
+                id="galleryCanvasD"
+                class="scene-canvas scene-canvas-gallery"
+                aria-label="Archive orb scene"
+              ></canvas>
+            </article>
+          </div>
+        </section>
+
+        <section
+          id="armLabSection"
+          class="section-frame arm-section"
+          data-scene="arm"
+        >
+          <div class="section-grid arm-grid">
+            <div class="story-panel arm-copy">
+              <p class="eyebrow">Arm Lab</p>
+              <h2>The `3d tools` robotic rig is now integrated into J.A.R.V.I.S.</h2>
+              <p class="section-lede">
+                The local arm scene keeps the mechanical realism, pointer
+                tracking, live status readout, and grip behavior from the source
+                project while matching the new Stark palette.
+              </p>
+
+              <div class="arm-links">
+                <a class="core-button" href="./interactive-arm-local.html">Open Hosted Arm Lab</a>
+                <a class="ghost-button" href="#commandCoreSection">Return To Command Core</a>
+              </div>
+
+              <div class="arm-reference-stack">
+                <div class="arm-reference-pill">
+                  <span class="label">Source</span>
+                  <strong>Imported from local `3d tools` interaction design</strong>
+                </div>
+                <div class="arm-reference-pill">
+                  <span class="label">Behavior</span>
+                  <strong>Pointer tracking, grip response, and idle scan preserved</strong>
+                </div>
+                <div class="arm-reference-pill">
+                  <span class="label">Presentation</span>
+                  <strong>Now staged as a Stark bay installation inside J.A.R.V.I.S</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="section-stage arm-stage">
+              <article class="scene-frame scene-frame-arm">
+                <div class="scene-header">
+                  <div>
+                    <p class="eyebrow">Interactive Rig</p>
+                    <h3>Repulsor arm lab</h3>
+                  </div>
+                  <button
+                    id="armOuchButton"
+                    type="button"
+                    class="ghost-button"
+                  >
+                    Repulsor Pulse
+                  </button>
+                </div>
+                <div class="arm-site-shell">
+                  <canvas
+                    id="armCanvas"
+                    class="scene-canvas scene-canvas-arm"
+                    aria-label="Interactive robotic arm"
+                  ></canvas>
+
+                  <div class="arm-site-overlay" aria-hidden="true">
+                    <section class="arm-site-copy arm-site-copy-primary">
+                      <p class="arm-site-kicker">Automation Machines</p>
+                      <h4>Robotic Arm</h4>
+                      <p class="arm-site-unit">Concept Unit #5621554481</p>
+                    </section>
+
+                    <aside class="arm-site-copy arm-site-copy-secondary">
+                      <p>Imported from the local `3d tools` interactive site.</p>
+                      <p class="arm-site-microcopy">
+                        Move the pointer to guide the arm. Click to fire a local
+                        pulse.
+                      </p>
+                    </aside>
+
+                    <div class="arm-site-frame arm-site-frame-left"></div>
+                    <div class="arm-site-frame arm-site-frame-right"></div>
+
+                    <footer class="arm-site-footer">
+                      <span class="arm-footer-label">Precision Motion</span>
+                      <div class="arm-status-panel">
+                        <span class="label">Status</span>
+                        <strong id="armStatusLabel">Idle scan</strong>
+                        <span id="armCoordsLabel">Target 0.00 / 0.00 / 0.00</span>
+                      </div>
+                      <span class="arm-footer-label arm-footer-label-right">Following Movement</span>
+                    </footer>
+                  </div>
+                </div>
+                <p class="scene-caption">
+                  Pointer-reactive robotic arm rebuilt from the local `3d tools`
+                  project and restyled for the Mark 50 command bay.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="systemsSection"
+          class="section-frame systems-section"
+        >
+          <div class="section-copy section-copy-centered">
+            <p class="eyebrow">Systems Narrative</p>
+            <h2>The spectacle stays tied to real local capability.</h2>
+            <p class="section-lede">
+              Below the cinematic layer, the desktop bridge, camera capture,
+              notes, protocols, process tools, screenshots, and local AI remain
+              fully functional.
+            </p>
+          </div>
+
+          <div class="systems-grid">
+            <article class="systems-card">
+              <p class="eyebrow">Desktop Bridge</p>
+              <strong>Launch, search, clipboard, screenshots, process control</strong>
+            </article>
+            <article class="systems-card">
+              <p class="eyebrow">Voice Layer</p>
+              <strong>Recognition, spoken replies, mode changes, command routing</strong>
+            </article>
+            <article class="systems-card">
+              <p class="eyebrow">Visual Feed</p>
+              <strong>Live camera preview, archived snapshots, local capture history</strong>
+            </article>
+            <article class="systems-card">
+              <p class="eyebrow">Local AI</p>
+              <strong>Ollama status, prompt submission, response relay</strong>
+            </article>
+          </div>
+        </section>
+
+        <section
+          id="commandCoreSection"
+          class="section-frame command-core-section"
+        >
+          <div class="section-copy section-copy-centered">
+            <p class="eyebrow">Command Core</p>
+            <h2>The operational layer stays intact beneath the cinematic shell.</h2>
+            <p class="section-lede">
+              All existing J.A.R.V.I.S utility systems remain available here
+              without breaking the homepage narrative above.
+            </p>
+          </div>
+
+          <div class="command-core-grid">
+            <aside class="panel panel-column">
+              <section class="panel-block">
+                <div class="panel-heading">
+                  <p class="eyebrow">Systems</p>
+                  <h3>Telemetry</h3>
+                </div>
+                <div class="telemetry-grid" id="telemetryGrid"></div>
+              </section>
+
+              <section class="panel-block">
+                <div class="panel-heading">
+                  <p class="eyebrow">Automation</p>
+                  <h3>Desktop Actions</h3>
+                </div>
+                <div class="desktop-actions" id="desktopActions"></div>
+              </section>
+
+              <section class="panel-block">
+                <div class="panel-heading">
+                  <p class="eyebrow">Protocols</p>
+                  <h3>Voice Routines</h3>
+                </div>
+                <div class="protocol-list" id="protocolList"></div>
+              </section>
+
+              <section class="panel-block">
+                <div class="panel-heading">
+                  <p class="eyebrow">Memory</p>
+                  <h3>Mission Notes</h3>
+                </div>
+                <div class="notes-list" id="notesList"></div>
+              </section>
+
+              <section class="panel-block">
+                <div class="panel-heading">
+                  <p class="eyebrow">Artifacts</p>
+                  <h3>Capture Gallery</h3>
+                </div>
+                <div class="capture-gallery" id="captureGallery"></div>
+              </section>
+            </aside>
+
+            <aside class="panel panel-column">
+              <section class="panel-block">
+                <div class="panel-heading">
+                  <p class="eyebrow">Conversation</p>
+                  <h3>Command Feed</h3>
+                </div>
+                <div class="feed" id="feed"></div>
+              </section>
+
+              <section class="panel-block">
+                <div class="panel-heading">
+                  <p class="eyebrow">Voice Interface</p>
+                  <h3>Transcripts</h3>
+                </div>
+                <div class="transcript-card">
+                  <span class="transcript-label">Live</span>
+                  <p id="liveTranscript">Awaiting voice input.</p>
+                </div>
+                <div class="transcript-card">
+                  <span class="transcript-label">Last command</span>
+                  <p id="lastCommand">No command processed yet.</p>
+                </div>
+              </section>
+
+              <section class="panel-block">
+                <div class="panel-heading">
+                  <p class="eyebrow">Sensors</p>
+                  <h3>Visual Feed</h3>
+                </div>
+                <div class="sensor-card">
+                  <video
+                    id="cameraPreview"
+                    class="camera-preview"
+                    playsinline
+                    muted
+                  ></video>
+                  <div class="sensor-controls">
+                    <button
+                      id="cameraToggle"
+                      type="button"
+                      class="ghost-button"
+                    >
+                      Enable Camera
+                    </button>
+                    <button
+                      id="snapshotButton"
+                      type="button"
+                      class="ghost-button"
+                    >
+                      Save Camera Snapshot
+                    </button>
+                    <button
+                      id="screenshotButton"
+                      type="button"
+                      class="ghost-button"
+                    >
+                      Desktop Screenshot
+                    </button>
+                  </div>
+                </div>
+              </section>
+
+              <section class="panel-block">
+                <div class="panel-heading">
+                  <p class="eyebrow">Local AI</p>
+                  <h3>Ollama Link</h3>
+                </div>
+                <div class="ai-status-card">
+                  <p id="ollamaStatus">Checking local model bridge.</p>
+                  <form class="ollama-form" id="ollamaForm">
+                    <label>
+                      <span>Model</span>
+                      <input name="model" type="text" placeholder="llama3.2" />
+                    </label>
+                    <label>
+                      <span>Prompt</span>
+                      <input
+                        name="prompt"
+                        type="text"
+                        placeholder="Summarize current system posture"
+                        required
+                      />
+                    </label>
+                    <button type="submit" class="ghost-button">
+                      Query Local Model
+                    </button>
+                  </form>
+                </div>
+              </section>
+
+              <section class="panel-block">
+                <div class="panel-heading">
+                  <p class="eyebrow">Routines</p>
+                  <h3>Create Custom Protocol</h3>
+                </div>
+                <form class="protocol-form" id="protocolForm">
+                  <label>
+                    <span>Title</span>
+                    <input
+                      name="title"
+                      type="text"
+                      placeholder="Night watch"
+                      required
+                    />
+                  </label>
+                  <label>
+                    <span>Trigger phrase</span>
+                    <input
+                      name="phrase"
+                      type="text"
+                      placeholder="night watch"
+                      required
+                    />
+                  </label>
+                  <label>
+                    <span>Action URL</span>
+                    <input
+                      name="url"
+                      type="url"
+                      placeholder="https://calendar.google.com"
+                      required
+                    />
+                  </label>
+                  <button type="submit" class="ghost-button">Store protocol</button>
+                </form>
+              </section>
+            </aside>
+          </div>
+
+          <footer class="command-deck">
+            <div class="controls">
+              <button id="voiceToggle" class="core-button">Enable Voice</button>
+              <button id="speakToggle" class="ghost-button">Voice Replies On</button>
+              <button id="ambientToggle" class="ghost-button">Ambient Reactor On</button>
+              <button id="fullscreenToggle" class="ghost-button">Fullscreen</button>
+            </div>
+
+            <form id="commandForm" class="command-form">
+              <label class="command-label" for="commandInput">Command Line</label>
+              <input
+                id="commandInput"
+                name="command"
+                type="text"
+                autocomplete="off"
+                placeholder="Type a command or say 'Jarvis, run diagnostics'"
+              />
+              <button type="submit" class="core-button">Execute</button>
+            </form>
+          </footer>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
